@@ -2,94 +2,1074 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Curso de Programación</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felipe Mamani Choque - Lenguajes de Programación</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        header {
-            background-color: #1e88e5;
-            color: white;
-            padding: 20px;
-            text-align: center;
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
         }
-        section {
-            padding: 20px;
-        }
-        table {
+
+        /* Fondo de código animado */
+        .code-background {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            border-collapse: collapse;
-            background: white;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #00ff00;
+            overflow: hidden;
+            pointer-events: none;
         }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 12px;
+
+        .code-line {
+            white-space: nowrap;
+            animation: scrollCode 20s linear infinite;
+        }
+
+        @keyframes scrollCode {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Overlay con gradiente */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Partículas de código */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            font-family: 'Courier New', monospace;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        header {
             text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
         }
-        th {
-            background-color: #e3f2fd;
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
-        tr:hover {
-            background-color: #f1f1f1;
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
         }
+
+        header .course {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Grid de semanas */
+        .semanas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Card de semana */
+        .semana-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .semana-card:nth-child(1) { animation-delay: 0.1s; }
+        .semana-card:nth-child(2) { animation-delay: 0.2s; }
+        .semana-card:nth-child(3) { animation-delay: 0.3s; }
+        .semana-card:nth-child(4) { animation-delay: 0.4s; }
+        .semana-card:nth-child(5) { animation-delay: 0.5s; }
+        .semana-card:nth-child(6) { animation-delay: 0.6s; }
+        .semana-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .semana-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .semana-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .semana-numero {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .semana-info h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .semana-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Área de archivo */
+        .archivo-area {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .archivo-area.drag-over {
+            background: #e8f4f8;
+            border-color: #667eea;
+        }
+
+        .archivo-input-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .archivo-input-wrapper input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .archivo-label {
+            display: block;
+            text-align: center;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .archivo-label:hover {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+
+        .archivo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .archivo-text {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .archivo-text small {
+            display: block;
+            margin-top: 0.3rem;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Archivo subido */
+        .archivo-subido {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 1rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .archivo-subido.visible {
+            display: flex;
+        }
+
+        .archivo-info {
+            flex: 1;
+        }
+
+        .archivo-nombre {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+            word-break: break-all;
+        }
+
+        .archivo-detalles {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .archivo-acciones {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Botones */
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* Estado de semana */
+        .estado {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .estado.completada {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .estado.pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Footer */
         footer {
             text-align: center;
-            padding: 15px;
-            background-color: #1e88e5;
             color: white;
-            margin-top: 20px;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.95;
+        }
+
+        /* Botón de descarga global */
+        .descargar-todo {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .btn-descargar-todo {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-descargar-todo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .semanas-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .semana-card {
+                padding: 1.5rem;
+            }
+
+            .semana-numero {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .semana-info h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Progreso general */
+        .progreso-general {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .progreso-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .progreso-header h2 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .progreso-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-numero {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .barra-progreso {
+            background: #e9ecef;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .barra-progreso-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
+    <!-- Fondo de código -->
+    <div class="code-background" id="codeBackground"></div>
+    
+    <!-- Overlay de gradiente -->
+    <div class="gradient-overlay"></div>
+    
+    <!-- Partículas flotantes -->
+    <div class="particles" id="particles"></div>
 
-<header>
-    <h1>Curso de Lenguaje de Programación</h1>
-    <p>Organizado por fechas y horarios</p>
-</header>
+    <div class="container">
+        <header>
+            <h1>📚 Felipe Mamani Choque</h1>
+            <p class="subtitle">Ingeniería Electrónica</p>
+            <p class="course">Lenguajes de Programación - Universidad Nacional del Altiplano</p>
+        </header>
 
-<section>
-    <h2>📅 Cronograma del Curso</h2>
-    <table>
-        <tr>
-            <th>Semana</th>
-            <th>Fecha</th>
-            <th>Horario</th>
-            <th>Tema</th>
-        </tr>
-        <tr>
-            <td>Semana 1</td>
-            <td>01/04/2026</td>
-            <td>08:00 - 10:00</td>
-            <td>Introducción a la Programación</td>
-        </tr>
-        <tr>
-            <td>Semana 2</td>
-            <td>08/04/2026</td>
-            <td>08:00 - 10:00</td>
-            <td>Variables y Tipos de Datos</td>
-        </tr>
-        <tr>
-            <td>Semana 3</td>
-            <td>15/04/2026</td>
-            <td>08:00 - 10:00</td>
-            <td>Condicionales</td>
-        </tr>
-        <tr>
-            <td>Semana 4</td>
-            <td>22/04/2026</td>
-            <td>08:00 - 10:00</td>
-            <td>Bucles</td>
-        </tr>
-    </table>
-</section>
+        <!-- Progreso General -->
+        <div class="progreso-general">
+            <div class="progreso-header">
+                <h2>Progreso del Curso</h2>
+            </div>
+            <div class="progreso-stats">
+                <div class="stat-item">
+                    <div class="stat-numero" id="semanas-completadas">0</div>
+                    <div class="stat-label">Semanas Completadas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-numero">7</div>
+                    <div class="stat-label">Total de Semanas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-numero" id="archivos-subidos">0</div>
+                    <div class="stat-label">Archivos Subidos</div>
+                </div>
+            </div>
+            <div class="barra-progreso">
+                <div class="barra-progreso-fill" id="barra-progreso" style="width: 0%;">0%</div>
+            </div>
+        </div>
 
-<footer>
-    <p>© 2026 - Curso de Programación</p>
-</footer>
+        <!-- Botón Descargar Todo -->
+        <div class="descargar-todo">
+            <button class="btn btn-descargar-todo" onclick="descargarTodo()">
+                📥 Descargar Todos los Archivos
+            </button>
+        </div>
 
+        <!-- Grid de Semanas -->
+        <div class="semanas-grid">
+            <!-- Semana 1 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">1</div>
+                    <div class="semana-info">
+                        <h3>Semana 1</h3>
+                        <p>Introducción al Curso</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-1" ondrop="handleDrop(event, 1)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-1" onchange="handleFileSelect(event, 1)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-1" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-1">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-1"></div>
+                        <div class="archivo-detalles" id="detalles-1"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(1)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-1">⏳ Pendiente</span>
+            </div>
+
+            <!-- Semana 2 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">2</div>
+                    <div class="semana-info">
+                        <h3>Semana 2</h3>
+                        <p>Estructuras de Control</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-2" ondrop="handleDrop(event, 2)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-2" onchange="handleFileSelect(event, 2)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-2" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-2">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-2"></div>
+                        <div class="archivo-detalles" id="detalles-2"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(2)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-2">⏳ Pendiente</span>
+            </div>
+
+            <!-- Semana 3 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">3</div>
+                    <div class="semana-info">
+                        <h3>Semana 3</h3>
+                        <p>Funciones y Procedimientos</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-3" ondrop="handleDrop(event, 3)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-3" onchange="handleFileSelect(event, 3)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-3" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-3">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-3"></div>
+                        <div class="archivo-detalles" id="detalles-3"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(3)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-3">⏳ Pendiente</span>
+            </div>
+
+            <!-- Semana 4 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">4</div>
+                    <div class="semana-info">
+                        <h3>Semana 4</h3>
+                        <p>Arrays y Cadenas</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-4" ondrop="handleDrop(event, 4)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-4" onchange="handleFileSelect(event, 4)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-4" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-4">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-4"></div>
+                        <div class="archivo-detalles" id="detalles-4"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(4)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-4">⏳ Pendiente</span>
+            </div>
+
+            <!-- Semana 5 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">5</div>
+                    <div class="semana-info">
+                        <h3>Semana 5</h3>
+                        <p>Punteros y Referencias</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-5" ondrop="handleDrop(event, 5)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-5" onchange="handleFileSelect(event, 5)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-5" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-5">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-5"></div>
+                        <div class="archivo-detalles" id="detalles-5"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(5)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-5">⏳ Pendiente</span>
+            </div>
+
+            <!-- Semana 6 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">6</div>
+                    <div class="semana-info">
+                        <h3>Semana 6</h3>
+                        <p>Estructuras de Datos</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-6" ondrop="handleDrop(event, 6)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-6" onchange="handleFileSelect(event, 6)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-6" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-6">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-6"></div>
+                        <div class="archivo-detalles" id="detalles-6"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(6)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-6">⏳ Pendiente</span>
+            </div>
+
+            <!-- Semana 7 -->
+            <div class="semana-card">
+                <div class="semana-header">
+                    <div class="semana-numero">7</div>
+                    <div class="semana-info">
+                        <h3>Semana 7</h3>
+                        <p>Proyecto Final</p>
+                    </div>
+                </div>
+                
+                <div class="archivo-area" id="area-7" ondrop="handleDrop(event, 7)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="archivo-input-wrapper">
+                        <input type="file" id="file-7" onchange="handleFileSelect(event, 7)" accept=".pdf,.doc,.docx,.cpp,.c,.h,.txt,.zip,.rar,.png,.jpg,.jpeg">
+                        <label for="file-7" class="archivo-label">
+                            <div class="archivo-icon">📁</div>
+                            <div class="archivo-text">
+                                Click para seleccionar o arrastra el archivo aquí
+                                <small>PDF, Word, Código, Imágenes (Max 10MB)</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="archivo-subido" id="subido-7">
+                    <div class="archivo-info">
+                        <div class="archivo-nombre" id="nombre-7"></div>
+                        <div class="archivo-detalles" id="detalles-7"></div>
+                    </div>
+                    <div class="archivo-acciones">
+                        <button class="btn btn-danger" onclick="eliminarArchivo(7)">🗑️</button>
+                    </div>
+                </div>
+
+                <span class="estado pendiente" id="estado-7">⏳ Pendiente</span>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>© 2026 Felipe Mamani Choque</strong></p>
+            <p>Ingeniería Electrónica</p>
+            <p>Universidad Nacional del Altiplano</p>
+            <p>Lenguajes de Programación</p>
+        </footer>
+    </div>
+
+    <script>
+        // Código de programación para el fondo
+        const codeSnippets = [
+            '#include <stdio.h>',
+            'int main() {',
+            '    for(int i=0; i<10; i++) {',
+            '        printf("Hello World\\n");',
+            '    }',
+            '    return 0;',
+            '}',
+            'void function() {',
+            'if (condition) {',
+            'while (x < 100) {',
+            'class Program {',
+            'public static void main() {',
+            'const int MAX = 100;',
+            'double calculate() {',
+            'string text = "code";',
+            'bool isValid = true;',
+            'float result = 0.0f;',
+            'char letter = "a";',
+            'int[] array = new int[10];',
+            'vector<int> numbers;',
+            'cout << "Programming" << endl;',
+            'scanf("%d", &num);',
+            'switch(option) {',
+            'case 1: break;',
+            'else if (x > 0) {',
+            'try { code(); }',
+            'catch (Exception e) {',
+            'def function():',
+            'lambda x: x * 2',
+            'list.map(func)',
+            'async function getData() {',
+            'const result = await fetch();',
+            'import React from "react";',
+            'let variable = 0;',
+            'var x = 10;',
+            'function* generator() {',
+            'yield value;',
+            'template<typename T>',
+            'namespace std;',
+            'using System;',
+            'public class Example {',
+            '#define MAX 100',
+            'typedef struct {',
+            'enum Color { RED, GREEN };',
+            'malloc(sizeof(int));',
+            'free(pointer);',
+            'new Object();',
+            'delete[] array;',
+            'throw new Error();',
+            'finally { cleanup(); }'
+        ];
+
+        // Generar fondo de código
+        function generateCodeBackground() {
+            const background = document.getElementById('codeBackground');
+            let html = '';
+            for (let i = 0; i < 30; i++) {
+                const randomCode = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+                const delay = Math.random() * 10;
+                html += `<div class="code-line" style="animation-delay: -${delay}s; top: ${i * 30}px;">${randomCode.repeat(20)}</div>`;
+            }
+            background.innerHTML = html;
+        }
+
+        // Generar partículas flotantes
+        function generateParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const symbols = ['{', '}', '(', ')', '[', ']', '<', '>', ';', ':', '=', '+', '-', '*', '/', '%', '&', '|', '!', '?', '#', '@', '$'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.fontSize = (10 + Math.random() * 10) + 'px';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Inicializar fondos
+        generateCodeBackground();
+        generateParticles();
+
+        // Almacenamiento de archivos (simulado con localStorage)
+        let archivos = {};
+
+        // Cargar archivos guardados al iniciar
+        window.onload = function() {
+            cargarArchivos();
+            actualizarProgreso();
+        };
+
+        function cargarArchivos() {
+            const guardado = localStorage.getItem('archivos_curso');
+            if (guardado) {
+                archivos = JSON.parse(guardado);
+                for (let semana in archivos) {
+                    mostrarArchivo(parseInt(semana), archivos[semana]);
+                }
+            }
+        }
+
+        function guardarArchivos() {
+            localStorage.setItem('archivos_curso', JSON.stringify(archivos));
+        }
+
+        // Manejar selección de archivo
+        function handleFileSelect(event, semana) {
+            const file = event.target.files[0];
+            if (file) {
+                procesarArchivo(file, semana);
+            }
+        }
+
+        // Manejar drag and drop
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('drag-over');
+        }
+
+        function handleDragLeave(event) {
+            event.currentTarget.classList.remove('drag-over');
+        }
+
+        function handleDrop(event, semana) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('drag-over');
+            
+            const file = event.dataTransfer.files[0];
+            if (file) {
+                procesarArchivo(file, semana);
+            }
+        }
+
+        // Procesar archivo
+        function procesarArchivo(file, semana) {
+            // Validar tamaño (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('El archivo es muy grande. Tamaño máximo: 10MB');
+                return;
+            }
+
+            const archivoInfo = {
+                nombre: file.name,
+                tamano: formatBytes(file.size),
+                tipo: file.type || 'Desconocido',
+                fecha: new Date().toLocaleDateString()
+            };
+
+            archivos[semana] = archivoInfo;
+            guardarArchivos();
+            mostrarArchivo(semana, archivoInfo);
+            actualizarProgreso();
+        }
+
+        // Mostrar archivo subido
+        function mostrarArchivo(semana, info) {
+            document.getElementById(`area-${semana}`).style.display = 'none';
+            document.getElementById(`subido-${semana}`).classList.add('visible');
+            document.getElementById(`nombre-${semana}`).textContent = info.nombre;
+            document.getElementById(`detalles-${semana}`).textContent = `${info.tamano} • ${info.fecha}`;
+            
+            const estado = document.getElementById(`estado-${semana}`);
+            estado.textContent = '✅ Completada';
+            estado.className = 'estado completada';
+        }
+
+        // Eliminar archivo
+        function eliminarArchivo(semana) {
+            if (confirm('¿Estás seguro de eliminar este archivo?')) {
+                delete archivos[semana];
+                guardarArchivos();
+                
+                document.getElementById(`area-${semana}`).style.display = 'block';
+                document.getElementById(`subido-${semana}`).classList.remove('visible');
+                document.getElementById(`file-${semana}`).value = '';
+                
+                const estado = document.getElementById(`estado-${semana}`);
+                estado.textContent = '⏳ Pendiente';
+                estado.className = 'estado pendiente';
+                
+                actualizarProgreso();
+            }
+        }
+
+        // Actualizar progreso
+        function actualizarProgreso() {
+            const total = 7;
+            const completadas = Object.keys(archivos).length;
+            const porcentaje = Math.round((completadas / total) * 100);
+            
+            document.getElementById('semanas-completadas').textContent = completadas;
+            document.getElementById('archivos-subidos').textContent = completadas;
+            document.getElementById('barra-progreso').style.width = porcentaje + '%';
+            document.getElementById('barra-progreso').textContent = porcentaje + '%';
+        }
+
+        // Descargar todos los archivos
+        function descargarTodo() {
+            const totalArchivos = Object.keys(archivos).length;
+            if (totalArchivos === 0) {
+                alert('No hay archivos para descargar');
+                return;
+            }
+            
+            let resumen = 'RESUMEN DE ARCHIVOS SUBIDOS\n';
+            resumen += '========================================\n';
+            resumen += 'Estudiante: Felipe Mamani Choque\n';
+            resumen += 'Curso: Lenguajes de Programación\n';
+            resumen += '========================================\n\n';
+            
+            for (let semana in archivos) {
+                const info = archivos[semana];
+                resumen += `SEMANA ${semana}:\n`;
+                resumen += `  Archivo: ${info.nombre}\n`;
+                resumen += `  Tamaño: ${info.tamano}\n`;
+                resumen += `  Fecha: ${info.fecha}\n\n`;
+            }
+            
+            // Crear y descargar el archivo de texto
+            const blob = new Blob([resumen], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'resumen_archivos_FelipeMamani.txt';
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            alert(`Se ha descargado el resumen de ${totalArchivos} archivo(s)`);
+        }
+
+        // Formatear bytes
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+    </script>
 </body>
 </html>
